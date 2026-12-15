@@ -66,7 +66,7 @@ window.BTS = [
 
 /* Clients & collaborators (taken from the project names — check and edit) */
 window.CLIENTS = [
-  "Luna Bites", "Barq Emirates", "British Council", "Claro", "Strata",
+  "Onplan Real Estate", "Luna Bites", "Barq Emirates", "British Council", "Claro", "Strata",
   "Alef", "Maan", "Graphia", "Clinica", "ALM", "AME", "QTZ", "LTS KAE Derma", "NOVOME",
   "Sandro", "Chainex", "Motory", "Suzuki", "M&S Café", "Zozo Restaurant", "UNIMATE",
   "Boat Show", "Ammar Darwish", "Khalid Alnaqbi", "Rashid Alnaqbi", "Majid Al Shamsi",
@@ -78,7 +78,7 @@ window.AR = {
   "nav.work": "الأعمال", "nav.skills": "المهارات", "nav.bts": "الكواليس", "nav.clients": "العملاء", "nav.contact": "تواصل",
   "hero.kicker": "صانع أفلام · مونتاج · موشن · أفكار إبداعية",
   "hero.title": "ابن صناعة الأفلام والأفكار الإبداعية.",
-  "hero.reel": "شغّل الشوريل", "hero.cta1": "شوف الأعمال",
+  "hero.reel": "شغّل الفيلم", "hero.cta1": "شوف الأعمال",
   "work.title": "الأعمال", "work.more": "عرض المزيد",
   "skills.title": "المهارات", "skills.lede": "شخص واحد من أول فكرة لآخر لقطة.",
   "bts.title": "الكواليس", "bts.lede": "كيف بينعمل الشغل — بالتصوير، بالمونتاج، وبالتلوين.",

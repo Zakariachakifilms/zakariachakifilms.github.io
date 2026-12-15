@@ -151,7 +151,7 @@
     const role = ROLES[w.role];
     open(w.video, w.poster, w.fmt, title(w), role ? role[lang] : "", w.client || "");
   });
-  $("#playReel").addEventListener("click", () => open("media/showreel.mp4", "media/showreel.jpg", "h", "Showreel", "", ""));
+  $("#playReel").addEventListener("click", () => open("media/hero-onplan.mp4", "media/hero-onplan.jpg", "h", lang === "ar" ? "Onplan — هايلايت الحفل" : "Onplan — Event Highlight", "", "Onplan Real Estate"));
   const shut = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
   $("#close").addEventListener("click", shut);
   dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
