@@ -20,6 +20,7 @@
   const icons = {
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="f"/></svg>',
     whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" class="f"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
     email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.5 4 5 4"/></svg>',
     youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" class="f"/></svg>',
@@ -90,13 +91,14 @@
   function contacts() {
     const l = [];
     if (SITE.instagram) l.push(["instagram", "Instagram", "@" + SITE.instagram, "https://instagram.com/" + SITE.instagram]);
+    if (SITE.phone) l.push(["phone", lang === "ar" ? "اتصال" : "Call", "+" + SITE.phone.replace(/^(\d{3})(\d{2})(\d{3})(\d+)$/, "$1 $2 $3 $4"), "tel:+" + SITE.phone]);
     if (SITE.whatsapp) l.push(["whatsapp", "WhatsApp", "+" + SITE.whatsapp, "https://wa.me/" + SITE.whatsapp]);
     if (SITE.email) l.push(["email", lang === "ar" ? "إيميل" : "Email", SITE.email, "mailto:" + SITE.email]);
     if (SITE.tiktok) l.push(["tiktok", "TikTok", "@" + SITE.tiktok, "https://tiktok.com/@" + SITE.tiktok]);
     if (SITE.youtube) l.push(["youtube", "YouTube", "YouTube", SITE.youtube]);
     if (SITE.linkedin) l.push(["linkedin", "LinkedIn", "LinkedIn", SITE.linkedin]);
     $("#contactLinks").innerHTML = l.map(([k, n, t, h]) =>
-      `<a class="clink" href="${esc(h)}" target="_blank" rel="noopener">${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("");
+      `<a class="clink" href="${esc(h)}"${/^(tel|mailto):/.test(h) ? "" : ' target="_blank" rel="noopener"'}>${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("");
   }
 
   function applyLang() {

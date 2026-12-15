@@ -5,9 +5,10 @@
 
 /* Contact links — leave "" to hide */
 window.SITE = {
-  instagram: "zakariachakifilms",
-  whatsapp: "",            // international, digits only: 971500000000
-  email: "",
+  instagram: "zakaria_chaki",
+  phone: "971568276847",    // international, digits only
+  whatsapp: "971568276847", // international, digits only
+  email: "info.zakariachaki@gmail.com",
   tiktok: "",
   youtube: "",
   linkedin: ""
