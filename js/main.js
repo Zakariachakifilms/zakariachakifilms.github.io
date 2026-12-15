@@ -1,0 +1,173 @@
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const W = window;
+  const SITE = W.SITE || {}, WORKS = W.WORKS || [], CATS = W.CATEGORIES || [], ROLES = W.ROLES || {};
+  const SKILLS = W.SKILLS || [], QUOTES = W.QUOTES || [], BTS = W.BTS || [], CLIENTS = W.CLIENTS || [], AR = W.AR || {};
+  const PAGE = 12;
+
+  let lang = "en", filter = "all", shown = PAGE;
+  try { lang = localStorage.getItem("zcf-lang2") || "en"; } catch (e) {}
+
+  const EN = {};
+  document.querySelectorAll("[data-i]").forEach(el => { EN[el.dataset.i] = el.textContent; });
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = matchMedia("(hover: hover)").matches;
+  const fmtDur = s => { s = Math.round(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const title = w => (lang === "ar" && w.titleAr) || w.title;
+
+  const icons = {
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="f"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" class="f"/></svg>',
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.5 4 5 4"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="4"/><path d="M10 9.5v5l4.5-2.5z" class="f"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+  };
+
+  function quotes() {
+    ["q1", "q2", "q3"].forEach((id, i) => {
+      const q = QUOTES[i]; const el = $("#" + id); if (!el) return;
+      el.closest("section").hidden = !q;
+      if (!q) return;
+      const first = lang === "ar" ? q.ar : q.en, second = lang === "ar" ? q.en : q.ar;
+      el.innerHTML = `<p class="q-main">${esc(first)}</p><p class="q-sub" lang="${lang === "ar" ? "en" : "ar"}" dir="${lang === "ar" ? "ltr" : "rtl"}">${esc(second)}</p>`;
+    });
+  }
+
+  function filters() {
+    const used = new Set(WORKS.map(w => w.cat));
+    $("#filters").innerHTML = CATS.filter(c => c.id === "all" || used.has(c.id)).map(c => {
+      const n = c.id === "all" ? WORKS.length : WORKS.filter(w => w.cat === c.id).length;
+      return `<button type="button" role="tab" class="chip" id="f-${esc(c.id)}" data-f="${esc(c.id)}" aria-selected="${c.id === filter}">${esc(c[lang])} <small>${n}</small></button>`;
+    }).join("");
+  }
+
+  function list() {
+    const l = WORKS.filter(w => filter === "all" || w.cat === filter);
+    return filter === "all" ? [...l.filter(w => w.featured), ...l.filter(w => !w.featured)] : l;
+  }
+
+  function grid() {
+    const items = list();
+    $("#grid").innerHTML = items.slice(0, shown).map(w => {
+      const role = ROLES[w.role];
+      return `<button type="button" class="card" data-id="${esc(w.id)}">
+        <span class="thumb fmt-${esc(w.fmt)}">
+          <img src="${esc(w.poster)}" alt="" loading="lazy">
+          <video muted loop playsinline preload="none" data-src="${esc(w.video)}"></video>
+          <span class="play">${icons.play}</span>
+          <span class="dur" dir="ltr">${fmtDur(w.dur)}</span>
+          ${role ? `<span class="role-tag">${esc(role[lang])}</span>` : ""}
+        </span>
+        <span class="meta"><b>${esc(title(w))}</b>${w.client ? `<i>${esc(w.client)}</i>` : ""}</span>
+      </button>`;
+    }).join("");
+    $("#more").hidden = items.length <= shown;
+    $("#count").textContent = lang === "ar" ? `${items.length} عمل` : `${items.length} films`;
+  }
+
+  function skills() {
+    $("#skillList").innerHTML = SKILLS.map(s => `<li><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p></li>`).join("");
+  }
+
+  function bts() {
+    $("#btsSlots").innerHTML = BTS.map(b => {
+      const label = esc(b[lang] || b.en);
+      if (!b.src) return `<div class="slot"><span>${label}</span><small>${lang === "ar" ? "قريباً" : "Coming soon"}</small></div>`;
+      return b.type === "video"
+        ? `<figure class="slot full"><video src="${esc(b.src)}" muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
+        : `<figure class="slot full"><img src="${esc(b.src)}" alt="" loading="lazy"><figcaption>${label}</figcaption></figure>`;
+    }).join("");
+  }
+
+  function clients() {
+    $("#clientWall").innerHTML = CLIENTS.map(c => `<li dir="ltr">${esc(c)}</li>`).join("");
+  }
+
+  function contacts() {
+    const l = [];
+    if (SITE.instagram) l.push(["instagram", "Instagram", "@" + SITE.instagram, "https://instagram.com/" + SITE.instagram]);
+    if (SITE.whatsapp) l.push(["whatsapp", "WhatsApp", "+" + SITE.whatsapp, "https://wa.me/" + SITE.whatsapp]);
+    if (SITE.email) l.push(["email", lang === "ar" ? "إيميل" : "Email", SITE.email, "mailto:" + SITE.email]);
+    if (SITE.tiktok) l.push(["tiktok", "TikTok", "@" + SITE.tiktok, "https://tiktok.com/@" + SITE.tiktok]);
+    if (SITE.youtube) l.push(["youtube", "YouTube", "YouTube", SITE.youtube]);
+    if (SITE.linkedin) l.push(["linkedin", "LinkedIn", "LinkedIn", SITE.linkedin]);
+    $("#contactLinks").innerHTML = l.map(([k, n, t, h]) =>
+      `<a class="clink" href="${esc(h)}" target="_blank" rel="noopener">${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("");
+  }
+
+  function applyLang() {
+    const r = document.documentElement;
+    r.lang = lang; r.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i]").forEach(el => {
+      const k = el.dataset.i; el.textContent = lang === "ar" ? (AR[k] ?? EN[k]) : EN[k];
+    });
+    $("#lang").textContent = lang === "ar" ? "English" : "عربي";
+    document.querySelector(".ar-line").hidden = lang === "ar";
+    quotes(); filters(); grid(); skills(); bts(); clients(); contacts();
+  }
+
+  $("#lang").addEventListener("click", () => {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem("zcf-lang2", lang); } catch (e) {}
+    applyLang();
+  });
+
+  $("#filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    filter = b.dataset.f; shown = PAGE; filters(); grid();
+  });
+  $("#more").addEventListener("click", () => { shown += PAGE; grid(); });
+
+  $("#grid").addEventListener("pointerover", e => {
+    if (!canHover || still) return;
+    const c = e.target.closest(".card"); if (!c) return;
+    const v = c.querySelector("video");
+    if (!v.src) v.src = v.dataset.src;
+    v.play().then(() => c.classList.add("live")).catch(() => {});
+  });
+  $("#grid").addEventListener("pointerout", e => {
+    const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return;
+    c.querySelector("video").pause(); c.classList.remove("live");
+  });
+
+  /* player */
+  const dlg = $("#player"), pv = $("#pv");
+  function open(src, poster, fmt, t, role, d) {
+    pv.src = src; pv.poster = poster || "";
+    dlg.dataset.fmt = fmt || "h";
+    $("#pt").textContent = t || ""; $("#pr").textContent = role || ""; $("#pd").textContent = d || "";
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    pv.play().catch(() => {});
+  }
+  $("#grid").addEventListener("click", e => {
+    const c = e.target.closest(".card"); if (!c) return;
+    const w = WORKS.find(x => x.id === c.dataset.id); if (!w) return;
+    const role = ROLES[w.role];
+    open(w.video, w.poster, w.fmt, title(w), role ? role[lang] : "", w.client || "");
+  });
+  $("#playReel").addEventListener("click", () => open("media/showreel.mp4", "media/showreel.jpg", "h", "Showreel", "", ""));
+  const shut = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
+  $("#close").addEventListener("click", shut);
+  dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
+  dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
+
+  /* hero timecode */
+  const hv = $("#heroVideo"), tc = $("#tc");
+  if (still) { hv.removeAttribute("autoplay"); hv.pause(); }
+  const pad = n => String(n).padStart(2, "0");
+  hv.addEventListener("timeupdate", () => {
+    const t = hv.currentTime;
+    tc.textContent = `00:00:${pad(Math.floor(t))}:${pad(Math.floor((t % 1) * 30))}`;
+  });
+
+  const nav = $(".nav"), menu = $("#menu");
+  menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+  $("#navLinks").addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+
+  $("#year").textContent = new Date().getFullYear();
+  applyLang();
+}

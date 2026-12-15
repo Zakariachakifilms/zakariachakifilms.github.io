@@ -1,0 +1,88 @@
+/* ============================================================
+   كل محتوى الموقع (غير الأعمال) هون. الأعمال بملف works.js
+   All site content (except the works list, which is in works.js)
+   ============================================================ */
+
+/* Contact links — leave "" to hide */
+window.SITE = {
+  instagram: "zakariachakifilms",
+  whatsapp: "",            // international, digits only: 971500000000
+  email: "",
+  tiktok: "",
+  youtube: "",
+  linkedin: ""
+};
+
+/* Work categories (order = order of the filter buttons) */
+window.CATEGORIES = [
+  { id: "all",        en: "All",                  ar: "الكل" },
+  { id: "commercial", en: "Commercial & B-roll",  ar: "إعلانات وبي رول" },
+  { id: "interview",  en: "Interviews & social",  ar: "مقابلات وسوشال" },
+  { id: "events",     en: "Events",               ar: "فعاليات" },
+  { id: "motion",     en: "Motion graphics",      ar: "موشن جرافيك" },
+  { id: "food",       en: "Food & restaurants",   ar: "مطاعم وأكل" },
+  { id: "occasions",  en: "Occasions",            ar: "مناسبات" }
+];
+
+/* What I did on each work — use these ids in works.js "role" */
+window.ROLES = {
+  production: { en: "Our production",        ar: "من إنتاجنا" },
+  filming:    { en: "Filmed by us",          ar: "تصويرنا" },
+  both:       { en: "Filming & editing",     ar: "تصوير ومونتاج" },
+  editing:    { en: "Editing",               ar: "مونتاج" },
+  motion:     { en: "Motion design",         ar: "موشن جرافيك" }
+};
+
+/* Skills — draft list, replace with yours */
+window.SKILLS = [
+  { en: ["Directing & creative ideas", "Concepts, scripts and the idea behind every frame."],
+    ar: ["الإخراج والأفكار الإبداعية", "الفكرة، السكربت، والمعنى ورا كل لقطة."] },
+  { en: ["Cinematography", "Camera, light and movement on set."],
+    ar: ["التصوير السينمائي", "الكاميرا والإضاءة والحركة بموقع التصوير."] },
+  { en: ["Editing", "Rhythm, story and cuts that feel right."],
+    ar: ["المونتاج", "إيقاع وقصة وقص بيرتاح عليه الإحساس."] },
+  { en: ["Colour grading", "A look that belongs to the film."],
+    ar: ["التلوين", "لون بيعطي كل فيلم هويته."] },
+  { en: ["Motion graphics", "Titles, logos and animated type."],
+    ar: ["الموشن جرافيك", "عناوين ولوغوهات ونصوص متحركة."] },
+  { en: ["Social content", "Reels and stories made for the scroll."],
+    ar: ["محتوى السوشال", "ريلز وستوريز معمولة لتوقّف السكرول."] }
+];
+
+/* Quotes — English + Arabic. Draft lines, rewrite freely. */
+window.QUOTES = [
+  { en: "Every frame is an idea that found its light.", ar: "كل لقطة فكرة لقت ضوها." },
+  { en: "I don't film things. I film how they feel.",     ar: "ما بصوّر الأشياء، بصوّر إحساسها." },
+  { en: "Good stories don't shout. They stay.",           ar: "القصة الحلوة ما بتصرخ، بتضل." }
+];
+
+/* Behind the scenes — type "image" or "video"; empty src = placeholder */
+window.BTS = [
+  { type: "video", src: "media/works/05-mo-162-graphia-team-bts-d2-with-robovoic.mp4", en: "Graphia — team BTS", ar: "Graphia — كواليس الفريق" },
+  { type: "image", src: "", en: "On set", ar: "بموقع التصوير" },
+  { type: "image", src: "", en: "Light & gear", ar: "الإضاءة والمعدات" }
+];
+
+/* Clients & collaborators (taken from the project names — check and edit) */
+window.CLIENTS = [
+  "Luna Bites", "Barq Emirates", "British Council", "Claro", "Strata",
+  "Alef", "Maan", "Graphia", "Clinica", "ALM", "AME", "QTZ", "LTS KAE Derma", "NOVOME",
+  "Sandro", "Chainex", "Motory", "Suzuki", "M&S Café", "Zozo Restaurant", "UNIMATE",
+  "Boat Show", "Ammar Darwish", "Khalid Alnaqbi", "Rashid Alnaqbi", "Majid Al Shamsi",
+  "Dr Awad", "Dr Danyah", "Dr Randa", "Dr Barq"
+];
+
+/* Arabic translation of the fixed texts (English is in index.html) */
+window.AR = {
+  "nav.work": "الأعمال", "nav.skills": "المهارات", "nav.bts": "الكواليس", "nav.clients": "العملاء", "nav.contact": "تواصل",
+  "hero.kicker": "صانع أفلام · مونتاج · موشن · أفكار إبداعية",
+  "hero.title": "ابن صناعة الأفلام والأفكار الإبداعية.",
+  "hero.reel": "شغّل الشوريل", "hero.cta1": "شوف الأعمال",
+  "work.title": "الأعمال", "work.more": "عرض المزيد",
+  "skills.title": "المهارات", "skills.lede": "شخص واحد من أول فكرة لآخر لقطة.",
+  "bts.title": "الكواليس", "bts.lede": "كيف بينعمل الشغل — بالتصوير، بالمونتاج، وبالتلوين.",
+    "clients.title": "عملاء وشركاء",
+  "contact.title": "عندك فكرة؟ خلّينا نصوّرها.",
+  "contact.lede": "ابعتلي فكرتك، وبرجعلك بخطة إبداعية وقائمة لقطات وسعر.",
+  "foot.top": "للأعلى ↑"
+};

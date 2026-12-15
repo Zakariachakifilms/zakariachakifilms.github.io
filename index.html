@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakaria Chaki Films</title>
+<meta name="claude:search" content="Cinematic portfolio website for a filmmaker, editor and motion designer, English first with an Arabic switch. Visitors watch a full-width showreel, browse dozens of commercial, interview, event and motion graphics videos by category, see behind-the-scenes clips, read bilingual quotes, skills and client names. Dark charcoal with a bright green accent, like a director's showreel site.">
+<meta name="description" content="Zakaria Chaki — filmmaker, editor and creative mind. Commercials, interviews, events and motion graphics.">
+<meta name="theme-color" content="#121312">
+<meta property="og:title" content="Zakaria Chaki Films">
+<meta property="og:description" content="Filmmaker. Born into film and creative ideas.">
+<meta property="og:image" content="media/showreel.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav band">
+  <a class="logo" href="#top" aria-label="Zakaria Chaki Films">
+    <span class="logo-mark">ZC</span>
+    <span class="logo-name">Zakaria Chaki <em>Films</em></span>
+  </a>
+  <nav class="links" id="navLinks" aria-label="primary">
+    <a href="#work" data-i="nav.work">Work</a>
+    <a href="#skills" data-i="nav.skills">Skills</a>
+    <a href="#bts" data-i="nav.bts">Behind the scenes</a>
+    <a href="#clients" data-i="nav.clients">Clients</a>
+    <a href="#contact" data-i="nav.contact">Contact</a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch language">عربي</button>
+  <button id="menu" class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="reel">
+      <video id="heroVideo" src="media/showreel.mp4" poster="media/showreel.jpg" muted loop playsinline autoplay preload="auto"></video>
+      <span class="rec" aria-hidden="true"><i></i>REC</span>
+      <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
+    </div>
+    <div class="hero-text band">
+      <p class="kicker" data-i="hero.kicker">Filmmaker · Editor · Motion · Creative ideas</p>
+      <h1 data-i="hero.title">Born into film. Raised on ideas.</h1>
+      <p class="ar-line" lang="ar" dir="rtl">ابن صناعة الأفلام والأفكار الإبداعية</p>
+      <div class="cta">
+        <button class="btn primary" id="playReel" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i="hero.reel">Play showreel</span></button>
+        <a class="btn ghost" href="#work" data-i="hero.cta1">See the work</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote band" aria-label="quote">
+    <blockquote id="q1"></blockquote>
+  </section>
+
+  <section id="work" class="work band">
+    <div class="head">
+      <h2 data-i="work.title">Work</h2>
+      <p class="count" id="count"></p>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Categories"></div>
+    <div class="grid" id="grid"></div>
+    <div class="more-wrap"><button class="btn ghost" id="more" type="button" data-i="work.more">Show more</button></div>
+  </section>
+
+  <section id="skills" class="skills band">
+    <div class="head">
+      <h2 data-i="skills.title">Skills</h2>
+      <p class="lede" data-i="skills.lede">One person from the first idea to the final frame.</p>
+    </div>
+    <ol class="skill-list" id="skillList"></ol>
+  </section>
+
+  <section class="quote alt band" aria-label="quote">
+    <blockquote id="q2"></blockquote>
+  </section>
+
+  <section id="bts" class="bts band">
+    <div class="head">
+      <h2 data-i="bts.title">Behind the scenes</h2>
+      <p class="lede" data-i="bts.lede">How it's made — on set, in the edit, and in the grade.</p>
+    </div>
+    <div class="bts-grid">
+      <div class="bts-slots" id="btsSlots"></div>
+    </div>
+  </section>
+
+  <section id="clients" class="clients band">
+    <div class="head">
+      <h2 data-i="clients.title">Clients &amp; collaborators</h2>
+    </div>
+    <ul class="client-wall" id="clientWall"></ul>
+  </section>
+
+  <section class="quote band" aria-label="quote">
+    <blockquote id="q3"></blockquote>
+  </section>
+
+  <section id="contact" class="contact band">
+    <h2 data-i="contact.title">Got an idea? Let's film it.</h2>
+    <p class="lede" data-i="contact.lede">Send me your idea and I'll come back with a creative plan, a shot list and a price.</p>
+    <div class="contact-links" id="contactLinks"></div>
+  </section>
+
+</main>
+
+<footer class="foot band">
+  <span>© <span id="year"></span> Zakaria Chaki Films</span>
+  <a href="#top" data-i="foot.top">Back to top ↑</a>
+</footer>
+
+<dialog id="player" class="player" aria-label="Video player">
+  <div class="player-box">
+    <button class="close" id="close" type="button" aria-label="Close">✕</button>
+    <video id="pv" controls playsinline></video>
+    <div class="player-meta">
+      <p class="role" id="pr"></p>
+      <h3 id="pt"></h3>
+      <p id="pd"></p>
+    </div>
+  </div>
+</dialog>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script src="js/content.js"></script>
+<script src="js/works.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
