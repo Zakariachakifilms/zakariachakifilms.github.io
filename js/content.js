@@ -66,7 +66,7 @@ window.BTS = [
 
 /* Clients & collaborators (taken from the project names — check and edit) */
 window.CLIENTS = [
-  "Onplan Real Estate", "Luna Bites", "Barq Emirates", "British Council", "Claro", "Strata",
+  "Onplan Real Estate", "Signature", "Luna Bites", "Barq Emirates", "British Council", "Claro", "Strata",
   "Alef", "Maan", "Graphia", "Clinica", "ALM", "AME", "QTZ", "LTS KAE Derma", "NOVOME",
   "Sandro", "Chainex", "Motory", "Suzuki", "M&S Café", "Zozo Restaurant", "UNIMATE",
   "Boat Show", "Ammar Darwish", "Khalid Alnaqbi", "Rashid Alnaqbi", "Majid Al Shamsi",

@@ -7,6 +7,9 @@
    fmt:  "v" vertical, "h" horizontal, "s" square
    ============================================================ */
 window.WORKS = [
+  {"id": "n01-onplan-ohana-manchester-city", "title": "Ohana — Manchester City", "client": "Onplan Real Estate", "cat": "commercial", "role": "", "fmt": "v", "dur": 52.7, "video": "media/works/n01-onplan-ohana-manchester-city.mp4", "poster": "media/works/n01-onplan-ohana-manchester-city.jpg", "featured": false},
+  {"id": "n02-signature-office-highlight", "title": "Office Highlight", "client": "Signature", "cat": "commercial", "role": "", "fmt": "v", "dur": 41.4, "video": "media/works/n02-signature-office-highlight.mp4", "poster": "media/works/n02-signature-office-highlight.jpg", "featured": false},
+  {"id": "n03-onplan-x-imtiaz", "title": "Onplan × Imtiaz", "client": "Onplan Real Estate", "cat": "events", "role": "", "fmt": "v", "dur": 62.9, "video": "media/works/n03-onplan-x-imtiaz.mp4", "poster": "media/works/n03-onplan-x-imtiaz.jpg", "featured": false},
   {"id": "00-alm-aries", "title": "Aries", "client": "ALM", "cat": "commercial", "role": "", "fmt": "v", "dur": 37.8, "video": "media/works/00-alm-aries.mp4", "poster": "media/works/00-alm-aries.jpg", "featured": false},
   {"id": "01-alm-harmony-02", "title": "Harmony", "client": "ALM", "cat": "commercial", "role": "", "fmt": "v", "dur": 28.4, "video": "media/works/01-alm-harmony-02.mp4", "poster": "media/works/01-alm-harmony-02.jpg", "featured": true},
   {"id": "02-clinica-17-april-2025-center-machines-d2", "title": "Center machines", "client": "Clinica", "cat": "commercial", "role": "", "fmt": "v", "dur": 40.1, "video": "media/works/02-clinica-17-april-2025-center-machines-d2.mp4", "poster": "media/works/02-clinica-17-april-2025-center-machines-d2.jpg", "featured": false},
