@@ -76,7 +76,7 @@ window.CLIENTS = [
 /* Arabic translation of the fixed texts (English is in index.html) */
 window.AR = {
   "nav.work": "الأعمال", "nav.skills": "المهارات", "nav.bts": "الكواليس", "nav.clients": "العملاء", "nav.contact": "تواصل",
-  "hero.kicker": "صانع أفلام · مونتاج · موشن · أفكار إبداعية",
+  "hero.kicker": "صانع أفلام · مدير إبداعي · صانع محتوى",
   "hero.title": "ابن صناعة الأفلام والأفكار الإبداعية.",
   "hero.reel": "شغّل الفيلم", "hero.cta1": "شوف الأعمال",
   "work.title": "الأعمال", "work.more": "عرض المزيد",
