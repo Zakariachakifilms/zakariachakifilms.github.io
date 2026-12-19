@@ -4,10 +4,10 @@
 :root{
   --green:#68ff00;          /* brand green */
   --green-ink:#0c1a00;      /* text on green */
-  --bg:#121312;             /* charcoal grey (to be confirmed) */
-  --bg2:#191a19;
-  --gray:#2b2d2b;
-  --line:#323432;
+  --bg:#2B2B2B;             /* brand grey (approved Dec 19) */
+  --bg2:#333333;
+  --gray:#3a3a3a;
+  --line:#454545;
   --mute:#a3a7a1;
   --ink:#eef1ec;
 
@@ -77,8 +77,8 @@ h2{font-size:clamp(40px,5.5vw,76px)}
 .hero{position:relative;display:grid;background:#000}
 .reel{position:relative;grid-area:1/1;height:min(92vh,56.25vw + 30vh);min-height:460px;overflow:hidden}
 .reel video{width:100%;height:100%;object-fit:cover}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,#121312d9 30%,transparent 68%),linear-gradient(to right,#000c,#0006 45%,transparent 75%),linear-gradient(to bottom,#000a,transparent 20%)}
-[dir=rtl] .reel::after{background:linear-gradient(to top,var(--bg) 2%,#121312d9 30%,transparent 68%),linear-gradient(to left,#000c,#0006 45%,transparent 75%),linear-gradient(to bottom,#000a,transparent 20%)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,#2b2b2bd9 30%,transparent 68%),linear-gradient(to right,#000c,#0006 45%,transparent 75%),linear-gradient(to bottom,#000a,transparent 20%)}
+[dir=rtl] .reel::after{background:linear-gradient(to top,var(--bg) 2%,#2b2b2bd9 30%,transparent 68%),linear-gradient(to left,#000c,#0006 45%,transparent 75%),linear-gradient(to bottom,#000a,transparent 20%)}
 .hero-text{grid-area:1/1;align-self:end;position:relative;z-index:2;padding-bottom:clamp(40px,6vw,88px);padding-inline:max(calc((100vw - 1240px)/2),5vw,16px)}
 .hero-text>*{margin-inline:0}
 .kicker{color:var(--green);margin:0 0 14px;font-size:15px;font-weight:600;text-shadow:0 1px 12px #000}
