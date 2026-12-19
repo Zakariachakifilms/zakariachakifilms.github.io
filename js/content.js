@@ -11,7 +11,7 @@ window.SITE = {
   email: "info.zakariachaki@gmail.com",
   tiktok: "",
   youtube: "",
-  linkedin: ""
+  linkedin: "https://www.linkedin.com/in/zakariachaki"
 };
 
 /* Work categories (order = order of the filter buttons) */

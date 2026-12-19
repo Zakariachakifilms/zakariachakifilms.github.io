@@ -90,13 +90,13 @@
 
   function contacts() {
     const l = [];
-    if (SITE.instagram) l.push(["instagram", "Instagram", "@" + SITE.instagram, "https://instagram.com/" + SITE.instagram]);
+    if (SITE.instagram) l.push(["instagram", "Instagram", "@" + SITE.instagram, "https://www.instagram.com/" + SITE.instagram]);
     if (SITE.phone) l.push(["phone", lang === "ar" ? "اتصال" : "Call", "+" + SITE.phone.replace(/^(\d{3})(\d{2})(\d{3})(\d+)$/, "$1 $2 $3 $4"), "tel:+" + SITE.phone]);
     if (SITE.whatsapp) l.push(["whatsapp", "WhatsApp", "+" + SITE.whatsapp, "https://wa.me/" + SITE.whatsapp]);
     if (SITE.email) l.push(["email", lang === "ar" ? "إيميل" : "Email", SITE.email, "mailto:" + SITE.email]);
     if (SITE.tiktok) l.push(["tiktok", "TikTok", "@" + SITE.tiktok, "https://tiktok.com/@" + SITE.tiktok]);
     if (SITE.youtube) l.push(["youtube", "YouTube", "YouTube", SITE.youtube]);
-    if (SITE.linkedin) l.push(["linkedin", "LinkedIn", "LinkedIn", SITE.linkedin]);
+    if (SITE.linkedin) l.push(["linkedin", "LinkedIn", "zakariachaki", SITE.linkedin]);
     $("#contactLinks").innerHTML = l.map(([k, n, t, h]) =>
       `<a class="clink" href="${esc(h)}"${/^(tel|mailto):/.test(h) ? "" : ' target="_blank" rel="noopener"'}>${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("");
   }
