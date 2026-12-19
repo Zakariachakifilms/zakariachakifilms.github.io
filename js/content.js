@@ -52,9 +52,9 @@ window.SKILLS = [
 
 /* Quotes — English + Arabic. Draft lines, rewrite freely. */
 window.QUOTES = [
-  { en: "Every frame is an idea that found its light.", ar: "كل لقطة فكرة لقت ضوها." },
-  { en: "I don't film things. I film how they feel.",     ar: "ما بصوّر الأشياء، بصوّر إحساسها." },
-  { en: "Good stories don't shout. They stay.",           ar: "القصة الحلوة ما بتصرخ، بتضل." }
+  null, // spot 1 (before Work): removed by request, Dec 19
+  { en: "Come see what the screen doesn't show.", ar: "تعال تشوف اللي ما تشوفه في الشاشة." }, // green band before BTS
+  null  // spot 3 (before Contact): removed by request, Dec 19
 ];
 
 /* Behind the scenes — type "image" or "video"; empty src = placeholder */
@@ -78,12 +78,13 @@ window.AR = {
   "nav.work": "الأعمال", "nav.skills": "المهارات", "nav.bts": "الكواليس", "nav.clients": "العملاء", "nav.contact": "تواصل",
   "hero.kicker": "صانع أفلام · مدير إبداعي · صانع محتوى",
   "hero.title": "ابن صناعة الأفلام والأفكار الإبداعية.",
+  "hero.welcome": "نوّرت… في عالم تولد فيه الفكرة قبل أي مشهد.",
   "hero.reel": "شغّل الفيلم", "hero.cta1": "شوف الأعمال",
   "work.title": "الأعمال", "work.more": "عرض المزيد",
-  "skills.title": "المهارات", "skills.lede": "شخص واحد من أول فكرة لآخر لقطة.",
-  "bts.title": "الكواليس", "bts.lede": "كيف بينعمل الشغل — بالتصوير، بالمونتاج، وبالتلوين.",
-    "clients.title": "عملاء وشركاء",
+  "skills.title": "المهارات", "skills.lede": "كل فيديو شفته، انصنع لأننا سمعنا عميلنا قبل ما نتكلم.",
+  "bts.title": "الكواليس", 
+    "clients.title": "عملاء وشركاء", "clients.lede": "آمنوا بنا قبل أن نحكي الفكرة.",
   "contact.title": "عندك فكرة؟ خلّينا نصوّرها.",
   "contact.lede": "ابعتلي فكرتك، وبرجعلك بخطة إبداعية وقائمة لقطات وسعر.",
-  "foot.top": "للأعلى ↑"
+  "foot.top": "للأعلى ↑", "foot.line": "انتهى العرض… والإبداع ما ينتهي."
 };

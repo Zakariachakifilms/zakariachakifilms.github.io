@@ -87,6 +87,7 @@ h2{font-size:clamp(40px,5.5vw,76px)}
 .hero h1{font-size:clamp(48px,8vw,124px);max-width:11ch;text-shadow:0 2px 40px #000}
 :lang(ar) .hero h1{font-size:clamp(36px,5.6vw,80px);max-width:14ch}
 .ar-line{font:400 clamp(18px,2vw,24px)/1.5 var(--f-ar);color:#d6dad3;margin:14px 0 0;text-align:left}
+.welcome{font-size:clamp(17px,1.6vw,20px);color:var(--beige);margin:18px 0 0;max-width:46ch;text-shadow:0 1px 12px #000}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .rec,.tc{position:absolute;z-index:2;font:500 12px/1 var(--f-en);color:#fff;direction:ltr}
 .rec{top:24px;left:max(5vw,16px);display:flex;align-items:center;gap:6px}
@@ -179,6 +180,8 @@ blockquote{margin:0 auto;max-width:1000px}
 /* footer */
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .foot>*{margin:0}
+.foot-line{flex-basis:100%;text-align:center;font:500 clamp(18px,1.8vw,22px)/1.5 var(--f-display);color:var(--beige);padding-bottom:12px}
+:lang(ar) .foot-line{font-family:var(--f-ar)}
 .foot a{text-decoration:none}
 .foot a:hover{color:var(--green)}
 
