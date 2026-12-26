@@ -80,8 +80,8 @@ window.BTS = [
    both in % of the photo; ax = label anchor (0 start, .5 centre, 1 end), ay = -1 above / 1 below the point */
 window.BTS_PHOTOS = [
   { src: "media/bts/on-set-fx6.jpg", notes: [] },
+  { src: "media/bts/fx6-rig.jpg", notes: [] },
   { src: "media/bts/studio-ronin.jpg", notes: [] },
-  { src: "media/bts/kitchen-set.jpg", notes: [] },
   { src: "media/bts/showroom-gm.jpg", notes: [] }
 ];
 /* Labels removed by request (Dec 26). To bring them back, use these notes:
