@@ -58,6 +58,15 @@ window.QUOTES = [
 ];
 
 /* Behind the scenes — type "image" or "video"; empty src = placeholder */
+/* Top 5 on the home page, in this order (work ids from works.js) */
+window.TOP = [
+  "n03-onplan-x-imtiaz",
+  "25-boat-show-21-nov-2025-highlight",
+  "34-khalid-alnaqbi-12-nov-2025-why-sony",
+  "26-boat-show-sami-selio",             // temporary, until "Padel — Onplan" is uploaded
+  "63-zero-emission-motion-graphic-d1"   // temporary, until "Amr workshop" is uploaded
+];
+
 window.BTS = [
   { type: "video", src: "media/bts-chef.mp4", poster: "media/bts-chef.jpg", en: "In the kitchen — behind the scenes", ar: "خلف الكواليس — في المطبخ" },
   { type: "video", fmt: "h", src: "media/works/05-mo-162-graphia-team-bts-d2-with-robovoic.mp4", en: "Graphia — team BTS", ar: "Graphia — كواليس الفريق" },

@@ -48,7 +48,7 @@
 
   const TOP = 5;
   function list() {
-    if (filter === "all" && top) return WORKS.filter(w => w.featured).slice(0, TOP);
+    if (filter === "all" && top) return (W.TOP ? W.TOP.map(id => WORKS.find(w => w.id === id)).filter(Boolean) : WORKS.filter(w => w.featured)).slice(0, TOP);
     const l = WORKS.filter(w => filter === "all" || w.cat === filter);
     return filter === "all" ? [...l.filter(w => w.featured), ...l.filter(w => !w.featured)] : l;
   }
