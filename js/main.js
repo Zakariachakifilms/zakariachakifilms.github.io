@@ -119,7 +119,6 @@
       const k = el.dataset.i; el.textContent = lang === "ar" ? (AR[k] ?? EN[k]) : EN[k];
     });
     $("#lang").textContent = lang === "ar" ? "English" : "عربي";
-    document.querySelector(".ar-line").hidden = lang === "ar";
     quotes(); filters(); grid(); skills(); bts(); clients(); contacts();
   }
 
