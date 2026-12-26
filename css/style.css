@@ -154,6 +154,8 @@ blockquote{margin:0 auto;max-width:1000px}
 .slot small{color:var(--green);font-size:13px}
 .slot.full{border:0;place-content:stretch}
 .slot.full img,.slot.full video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.play{cursor:pointer}
+.slot.play:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .slot figcaption{position:absolute;bottom:12px;inset-inline-start:12px;background:#000b;padding:4px 12px;border-radius:999px;font-size:13px;color:#fff}
 @media(max-width:760px){.bts-slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:none}.bts-slots>:first-child{grid-row:auto;grid-column:1/-1}}
 

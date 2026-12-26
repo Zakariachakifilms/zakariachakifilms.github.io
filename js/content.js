@@ -59,8 +59,8 @@ window.QUOTES = [
 
 /* Behind the scenes — type "image" or "video"; empty src = placeholder */
 window.BTS = [
-  { type: "video", src: "media/works/05-mo-162-graphia-team-bts-d2-with-robovoic.mp4", en: "Graphia — team BTS", ar: "Graphia — كواليس الفريق" },
-  { type: "image", src: "", en: "On set", ar: "بموقع التصوير" },
+  { type: "video", src: "media/bts-chef.mp4", poster: "media/bts-chef.jpg", en: "In the kitchen — behind the scenes", ar: "خلف الكواليس — في المطبخ" },
+  { type: "video", fmt: "h", src: "media/works/05-mo-162-graphia-team-bts-d2-with-robovoic.mp4", en: "Graphia — team BTS", ar: "Graphia — كواليس الفريق" },
   { type: "image", src: "", en: "Light & gear", ar: "الإضاءة والمعدات" }
 ];
 

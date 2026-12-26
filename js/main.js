@@ -79,7 +79,7 @@
       const label = esc(b[lang] || b.en);
       if (!b.src) return `<div class="slot"><span>${label}</span><small>${lang === "ar" ? "قريباً" : "Coming soon"}</small></div>`;
       return b.type === "video"
-        ? `<figure class="slot full"><video src="${esc(b.src)}" muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
+        ? `<figure class="slot full play" data-bts="${BTS.indexOf(b)}" role="button" tabindex="0"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
         : `<figure class="slot full"><img src="${esc(b.src)}" alt="" loading="lazy"><figcaption>${label}</figcaption></figure>`;
     }).join("");
   }
@@ -155,6 +155,14 @@
   const shut = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); dlg.close ? dlg.close() : dlg.removeAttribute("open"); };
   $("#close").addEventListener("click", shut);
   dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
+  const btsOpen = e => {
+    const f = e.target.closest("[data-bts]"); if (!f) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    const b = BTS[+f.dataset.bts]; open(b.src, b.poster || "", b.fmt || "v", b[lang] || b.en, "", "");
+  };
+  $("#btsSlots").addEventListener("click", btsOpen);
+  $("#btsSlots").addEventListener("keydown", btsOpen);
   dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
 
   /* hero timecode */
