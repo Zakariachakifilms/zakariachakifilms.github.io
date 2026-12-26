@@ -63,8 +63,8 @@ window.TOP = [
   "n03-onplan-x-imtiaz",
   "25-boat-show-21-nov-2025-highlight",
   "34-khalid-alnaqbi-12-nov-2025-why-sony",
-  "26-boat-show-sami-selio",             // temporary, until "Padel — Onplan" is uploaded
-  "63-zero-emission-motion-graphic-d1"   // temporary, until "Amr workshop" is uploaded
+  "63-zero-emission-motion-graphic-d1",
+  "68-luna-bites-21-may-2025-reel-d1"
 ];
 
 window.BTS = [
