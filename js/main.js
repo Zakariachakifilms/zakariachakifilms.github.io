@@ -176,7 +176,7 @@
     quotes(); filters(); grid(); skills(); bts(); clients(); contacts();
   }
 
-  /* first-visit intro: the green dot sweeps across and writes "Welcome to the world of ideas" (right-to-left in Arabic),
+  /* intro, once per visit (browser session): the green dot sweeps across and writes "Welcome to the world of ideas" (right-to-left in Arabic),
      "ideas" flips up into "creativity" while the dot glides to its end, then the intro lifts away like a curtain */
   (function intro() {
     const root = document.documentElement, box = $("#intro");
@@ -187,7 +187,7 @@
     const w1 = box.querySelector(".w1"), w2 = box.querySelector(".w2");
     line.lang = lang; line.dir = ar ? "rtl" : "ltr";
     box.querySelector(".i1").textContent = t[0]; w1.textContent = t[1]; w2.textContent = t[2];
-    try { localStorage.setItem("zcf-intro2", "1"); } catch (e) {}
+    try { sessionStorage.setItem("zcf-intro3", "1"); } catch (e) {}
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timers = [], wait = (ms, f) => timers.push(setTimeout(f, ms));
     let done = false;
