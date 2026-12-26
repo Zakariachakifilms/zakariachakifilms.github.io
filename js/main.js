@@ -131,15 +131,22 @@
     const line = box.querySelector(".intro-line");
     line.lang = lang; line.dir = lang === "ar" ? "rtl" : "ltr";
     box.querySelector(".i1").textContent = t[0]; box.querySelector(".w1").textContent = t[1]; box.querySelector(".w2t").textContent = t[2];
-    try { localStorage.setItem("zcf-intro", "1"); } catch (e) {}
+    try { localStorage.setItem("zcf-intro2", "1"); } catch (e) {}
     const timers = [];
     const end = () => {
       timers.forEach(clearTimeout); box.classList.add("out"); root.classList.add("reveal");
       setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 900);
     };
-    requestAnimationFrame(() => box.classList.add("s1"));
-    timers.push(setTimeout(() => box.classList.add("s2"), 1700));
-    timers.push(setTimeout(end, 3900));
+    // start only once the fonts are ready (max 1.5 s wait), so the slow page load doesn't eat the animation
+    let started = false;
+    const go = () => {
+      if (started) return; started = true;
+      requestAnimationFrame(() => box.classList.add("s1"));
+      timers.push(setTimeout(() => box.classList.add("s2"), 1900));
+      timers.push(setTimeout(end, 4300));
+    };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+    setTimeout(go, 1500);
     box.addEventListener("click", end, { once: true });
   })();
 
