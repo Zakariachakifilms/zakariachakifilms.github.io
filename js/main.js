@@ -130,11 +130,15 @@
     reveal($("#btsSlots").children, 90);
     const P = W.BTS_PHOTOS || [];
     $("#btsPhotos").innerHTML = P.map(p => {
-      const svg = p.notes.map(n => {
+      const svg = p.notes.map((n, k) => {
+        /* hand-drawn arrow: a bowed, slightly uneven curve from the label to the gear, open arrowhead at the gear */
         const [fx, fy] = [n.from[0] * 3, n.from[1] * 4], [tx, ty] = [n.to[0] * 3, n.to[1] * 4];
-        const a = Math.atan2(fy - ty, fx - tx), h = 9, w = .45;
-        const head = [[fx, fy], [fx - h * Math.cos(a - w), fy - h * Math.sin(a - w)], [fx - h * Math.cos(a + w), fy - h * Math.sin(a + w)]].map(q => q.map(v => v.toFixed(1)).join(",")).join(" ");
-        return `<path d="M${tx} ${ty} L${fx} ${fy}" pathLength="1"/><polygon points="${head}"/>`;
+        const dx = fx - tx, dy = fy - ty, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L, s = (k % 2 ? -1 : 1) * (n.bend ?? 1);
+        const c1 = [tx + dx * .3 + nx * L * .22 * s, ty + dy * .3 + ny * L * .22 * s], c2 = [tx + dx * .72 + nx * L * .12 * s, ty + dy * .72 + ny * L * .12 * s];
+        const a = Math.atan2(fy - c2[1], fx - c2[0]), h = 11;
+        const f = v => v.toFixed(1);
+        const head = `M${f(fx - h * Math.cos(a - .5))} ${f(fy - h * Math.sin(a - .5))} L${f(fx)} ${f(fy)} L${f(fx - h * Math.cos(a + .42))} ${f(fy - h * Math.sin(a + .42))}`;
+        return `<path d="M${f(tx)} ${f(ty)} C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(fx)} ${f(fy)}" pathLength="1"/><path class="ah" d="${head}" pathLength="1"/>`;
       }).join("");
       const labels = p.notes.map(n => `<span class="bl" style="left:${n.to[0]}%;top:${n.to[1]}%;--ax:${n.ax};--ay:${n.ay}">${esc(n.t)}</span>`).join("");
       return `<figure class="bp"><img src="${esc(p.src)}" alt="" loading="lazy"><svg viewBox="0 0 300 400" aria-hidden="true">${svg}</svg>${labels}</figure>`;
