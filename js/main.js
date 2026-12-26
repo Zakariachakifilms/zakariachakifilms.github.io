@@ -123,14 +123,14 @@
     quotes(); filters(); grid(); skills(); bts(); clients(); contacts();
   }
 
-  /* first-visit intro: "Welcome to the world of ideas" → "and creativity•" */
+  /* first-visit intro: "Welcome to the world of ideas" — "ideas" flips up and out, "creativity•" flips in from below */
   (function intro() {
     const root = document.documentElement, box = $("#intro");
     if (!root.classList.contains("intro") || !box) return;
-    const t = lang === "ar" ? ["مرحبا في عالم الأفكار", "والإبداع"] : ["Welcome to the world of ideas", "and creativity"];
+    const t = lang === "ar" ? ["مرحبا في عالم", "الأفكار", "الإبداع"] : ["Welcome to the world of", "ideas", "creativity"];
     const line = box.querySelector(".intro-line");
     line.lang = lang; line.dir = lang === "ar" ? "rtl" : "ltr";
-    box.querySelector(".i1").textContent = t[0]; box.querySelector(".i2").textContent = t[1];
+    box.querySelector(".i1").textContent = t[0]; box.querySelector(".w1").textContent = t[1]; box.querySelector(".w2t").textContent = t[2];
     try { localStorage.setItem("zcf-intro", "1"); } catch (e) {}
     const timers = [];
     const end = () => {
@@ -138,8 +138,8 @@
       setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 900);
     };
     requestAnimationFrame(() => box.classList.add("s1"));
-    timers.push(setTimeout(() => box.classList.add("s2"), 1500));
-    timers.push(setTimeout(end, 3600));
+    timers.push(setTimeout(() => box.classList.add("s2"), 1700));
+    timers.push(setTimeout(end, 3900));
     box.addEventListener("click", end, { once: true });
   })();
 
