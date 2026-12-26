@@ -124,7 +124,7 @@
       const label = esc(b[lang] || b.en);
       if (!b.src) return `<div class="slot"><span>${label}</span><small>${lang === "ar" ? "قريباً" : "Coming soon"}</small></div>`;
       return b.type === "video"
-        ? `<figure class="slot full vplay" data-bts="${BTS.indexOf(b)}" role="button" tabindex="0"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
+        ? `<figure class="slot full vplay" data-bts="${BTS.indexOf(b)}" role="button" tabindex="0"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} muted loop playsinline ${still ? "" : "autoplay"} preload="metadata" aria-label="${label}"></video></figure>`
         : `<figure class="slot full"><img src="${esc(b.src)}" alt="" loading="lazy"><figcaption>${label}</figcaption></figure>`;
     }).join("");
     reveal($("#btsSlots").children, 90);

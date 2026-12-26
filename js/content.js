@@ -79,6 +79,13 @@ window.BTS = [
 /* BTS photos (black & white, 3:4). Each note: from = point on the gear, to = where the label sits,
    both in % of the photo; ax = label anchor (0 start, .5 centre, 1 end), ay = -1 above / 1 below the point */
 window.BTS_PHOTOS = [
+  { src: "media/bts/on-set-fx6.jpg", notes: [] },
+  { src: "media/bts/studio-ronin.jpg", notes: [] },
+  { src: "media/bts/kitchen-set.jpg", notes: [] },
+  { src: "media/bts/showroom-gm.jpg", notes: [] }
+];
+/* Labels removed by request (Dec 26). To bring them back, use these notes:
+window.BTS_PHOTOS = [
   { src: "media/bts/on-set-fx6.jpg", notes: [
     { t: "Sony FX6", from: [30, 47], to: [16, 20], ax: .3, ay: -1 },
     { t: "Sachtler tripod", from: [35, 63], to: [14, 82], ax: .2, ay: 1 } ] },
@@ -91,6 +98,7 @@ window.BTS_PHOTOS = [
     { t: "Sony 24-70mm GM", from: [40, 38], to: [12, 15], ax: 0, ay: -1 },
     { t: "Field monitor", from: [74, 76], to: [30, 86], ax: .5, ay: 1 } ] }
 ];
+*/
 
 /* Clients & collaborators (taken from the project names — check and edit) */
 window.CLIENTS = [
