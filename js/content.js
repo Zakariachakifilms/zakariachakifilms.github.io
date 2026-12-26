@@ -74,8 +74,23 @@ window.TOP = [
 
 window.BTS = [
   { type: "video", src: "media/bts-chef.mp4", poster: "media/bts-chef.jpg", en: "In the kitchen — behind the scenes", ar: "خلف الكواليس — في المطبخ" },
-  { type: "video", fmt: "h", src: "media/works/05-mo-162-graphia-team-bts-d2-with-robovoic.mp4", en: "Graphia — team BTS", ar: "Graphia — كواليس الفريق" },
-  { type: "image", src: "", en: "Light & gear", ar: "الإضاءة والمعدات" }
+  { type: "video", fmt: "h", src: "media/works/05-mo-162-graphia-team-bts-d2-with-robovoic.mp4", en: "Graphia — team BTS", ar: "Graphia — كواليس الفريق" }
+];
+
+/* BTS photos (black & white, 3:4). Each note: from = point on the gear, to = where the label sits,
+   both in % of the photo; ax = label anchor (0 start, .5 centre, 1 end), ay = -1 above / 1 below the point */
+window.BTS_PHOTOS = [
+  { src: "media/bts/on-set-fx6.jpg", notes: [
+    { t: "Sony FX6", from: [30, 47], to: [16, 19], ax: .3, ay: -1 },
+    { t: "Sachtler tripod", from: [35, 63], to: [14, 82], ax: .2, ay: 1 } ] },
+  { src: "media/bts/studio-ronin.jpg", notes: [
+    { t: "DJI Ronin", from: [44, 35], to: [26, 12], ax: .5, ay: -1 } ] },
+  { src: "media/bts/kitchen-set.jpg", notes: [
+    { t: "LED light", from: [38, 18], to: [14, 36], ax: .4, ay: 1 },
+    { t: "DJI Ronin", from: [66, 39], to: [88, 22], ax: 1, ay: -1 } ] },
+  { src: "media/bts/showroom-gm.jpg", notes: [
+    { t: "Sony FE 24-70mm GM", from: [40, 38], to: [16, 11], ax: .15, ay: -1 },
+    { t: "Field monitor", from: [74, 76], to: [30, 86], ax: .5, ay: 1 } ] }
 ];
 
 /* Clients & collaborators (taken from the project names — check and edit) */

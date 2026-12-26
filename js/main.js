@@ -124,10 +124,22 @@
       const label = esc(b[lang] || b.en);
       if (!b.src) return `<div class="slot"><span>${label}</span><small>${lang === "ar" ? "قريباً" : "Coming soon"}</small></div>`;
       return b.type === "video"
-        ? `<figure class="slot full play" data-bts="${BTS.indexOf(b)}" role="button" tabindex="0"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
+        ? `<figure class="slot full vplay" data-bts="${BTS.indexOf(b)}" role="button" tabindex="0"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
         : `<figure class="slot full"><img src="${esc(b.src)}" alt="" loading="lazy"><figcaption>${label}</figcaption></figure>`;
     }).join("");
     reveal($("#btsSlots").children, 90);
+    const P = W.BTS_PHOTOS || [];
+    $("#btsPhotos").innerHTML = P.map(p => {
+      const svg = p.notes.map(n => {
+        const [fx, fy] = [n.from[0] * 3, n.from[1] * 4], [tx, ty] = [n.to[0] * 3, n.to[1] * 4];
+        const a = Math.atan2(fy - ty, fx - tx), h = 9, w = .45;
+        const head = [[fx, fy], [fx - h * Math.cos(a - w), fy - h * Math.sin(a - w)], [fx - h * Math.cos(a + w), fy - h * Math.sin(a + w)]].map(q => q.map(v => v.toFixed(1)).join(",")).join(" ");
+        return `<path d="M${tx} ${ty} L${fx} ${fy}" pathLength="1"/><polygon points="${head}"/>`;
+      }).join("");
+      const labels = p.notes.map(n => `<span class="bl" style="left:${n.to[0]}%;top:${n.to[1]}%;--ax:${n.ax};--ay:${n.ay}">${esc(n.t)}</span>`).join("");
+      return `<figure class="bp"><img src="${esc(p.src)}" alt="" loading="lazy"><svg viewBox="0 0 300 400" aria-hidden="true">${svg}</svg>${labels}</figure>`;
+    }).join("");
+    reveal($("#btsPhotos").children, 120);
   }
 
   function clients() {
