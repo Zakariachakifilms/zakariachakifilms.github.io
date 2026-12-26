@@ -2,11 +2,11 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const W = window;
-  const SITE = W.SITE || {}, WORKS = W.WORKS || [], CATS = W.CATEGORIES || [], ROLES = W.ROLES || {};
+  const SITE = W.SITE || {}, WORKS = W.WORKS || [], TAGS = W.TAGS || [], ROLES = W.ROLES || {};
   const SKILLS = W.SKILLS || [], QUOTES = W.QUOTES || [], BTS = W.BTS || [], CLIENTS = W.CLIENTS || [], AR = W.AR || {};
   const PAGE = 12;
 
-  let lang = "en", filter = "all", shown = PAGE, top = true; // top: home view shows the 5 featured works
+  let lang = "en", filter = "all", shown = PAGE, top = true; // top: home view shows the top 7 works
   try { lang = localStorage.getItem("zcf-lang2") || "en"; } catch (e) {}
 
   const EN = {};
@@ -27,6 +27,35 @@
     linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
   };
+  const skillIcons = {
+    directing: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M4 10l2.5-5 3 1.2L7 11M9.5 6.2l3 1.2L10 12.5M14.5 8.2l3 1.2"/></svg>',
+    camera: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10.5 21 8v8l-5.5-2.5"/><circle cx="7" cy="12" r="1.6" class="f"/></svg>',
+    edit: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 17M8 15.5 20 7"/></svg>',
+    color: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M12 20a6 6 0 0 0 6-6H6a6 6 0 0 0 6 6z" class="f"/></svg>',
+    motion: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" class="f"/></svg>',
+    social: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z" class="f"/></svg>'
+  };
+
+  /* scroll reveal: everything with .rv glides in when it enters the screen */
+  const io = "IntersectionObserver" in W && !still
+    ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 })
+    : null;
+  function reveal(els, step = 70) {
+    [...els].forEach((el, i) => {
+      el.classList.add("rv"); el.style.setProperty("--d", Math.min(i, 8) * step + "ms");
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+
+  /* quote: characters rise into place one after another (left→right in English; words, right→left in Arabic) */
+  function splitRise(el, text, isAr) {
+    let n = 0;
+    el.innerHTML = text.split(" ").map(word => isAr
+      ? `<span class="ch" style="--i:${n++}">${esc(word)}</span>`
+      : `<span class="wd">${[...word].map(c => `<span class="ch" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`
+    ).join(" ");
+    el.style.setProperty("--n", n);
+  }
 
   function quotes() {
     ["q1", "q2", "q3"].forEach((id, i) => {
@@ -34,22 +63,25 @@
       el.closest("section").hidden = !q;
       if (!q) return;
       const first = lang === "ar" ? q.ar : q.en, second = lang === "ar" ? q.en : q.ar;
-      el.innerHTML = `<p class="q-main">${esc(first)}</p><p class="q-sub" lang="${lang === "ar" ? "en" : "ar"}" dir="${lang === "ar" ? "ltr" : "rtl"}">${esc(second)}</p>`;
+      el.innerHTML = `<p class="q-main rise"></p><p class="q-sub" lang="${lang === "ar" ? "en" : "ar"}" dir="${lang === "ar" ? "ltr" : "rtl"}">${esc(second)}</p>`;
+      const m = el.querySelector(".q-main"); splitRise(m, first, lang === "ar");
+      m.style.setProperty("--step", (lang === "ar" ? 90 : 28) + "ms"); el.style.setProperty("--n", lang === "ar" ? m.style.getPropertyValue("--n") * 3 : m.style.getPropertyValue("--n"));
+      el.classList.remove("in"); reveal([el]);
     });
   }
 
   function filters() {
-    const used = new Set(WORKS.map(w => w.cat));
-    $("#filters").innerHTML = CATS.filter(c => c.id === "all" || used.has(c.id)).map(c => {
-      const n = c.id === "all" ? WORKS.length : WORKS.filter(w => w.cat === c.id).length;
+    const count = id => id === "all" ? WORKS.length : WORKS.filter(w => (w.tags || []).includes(id)).length;
+    $("#filters").innerHTML = TAGS.filter(c => count(c.id) > 0).map(c => {
+      const n = count(c.id);
       return `<button type="button" role="tab" class="chip" id="f-${esc(c.id)}" data-f="${esc(c.id)}" aria-selected="${c.id === filter}">${esc(c[lang])} <small>${n}</small></button>`;
     }).join("");
   }
 
-  const TOP = 5;
+  const TOP = 7;
   function list() {
     if (filter === "all" && top) return (W.TOP ? W.TOP.map(id => WORKS.find(w => w.id === id)).filter(Boolean) : WORKS.filter(w => w.featured)).slice(0, TOP);
-    const l = WORKS.filter(w => filter === "all" || w.cat === filter);
+    const l = WORKS.filter(w => filter === "all" || (w.tags || []).includes(filter));
     return filter === "all" ? [...l.filter(w => w.featured), ...l.filter(w => !w.featured)] : l;
   }
 
@@ -69,20 +101,22 @@
       </button>`;
     }).join("");
     const isTop = filter === "all" && top, more = $("#more");
-    $("#grid").classList.toggle("top5", isTop);
+    $("#grid").classList.toggle("top7", isTop);
     if (isTop) {
       more.hidden = false;
       more.textContent = lang === "ar" ? `شوف كل الأعمال (${WORKS.length})` : `View all ${WORKS.length} works`;
-      $("#count").textContent = lang === "ar" ? `أبرز ${items.length} أعمال` : `Top ${items.length}`;
+      $("#count").textContent = "";
     } else {
       more.hidden = items.length <= shown;
       more.textContent = lang === "ar" ? (AR["work.more"] ?? EN["work.more"]) : EN["work.more"];
       $("#count").textContent = lang === "ar" ? `${items.length} عمل` : `${items.length} films`;
     }
+    reveal($("#grid").children, 60);
   }
 
   function skills() {
-    $("#skillList").innerHTML = SKILLS.map(s => `<li><h3>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p></li>`).join("");
+    $("#skillList").innerHTML = SKILLS.map(s => `<li><h3><span class="sk-ic">${skillIcons[s.icon] || ""}</span>${esc(s[lang][0])}</h3><p>${esc(s[lang][1])}</p></li>`).join("");
+    reveal($("#skillList").children, 80);
   }
 
   function bts() {
@@ -93,10 +127,12 @@
         ? `<figure class="slot full play" data-bts="${BTS.indexOf(b)}" role="button" tabindex="0"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ""} muted loop playsinline ${still ? "" : "autoplay"} preload="metadata"></video><figcaption>${label}</figcaption></figure>`
         : `<figure class="slot full"><img src="${esc(b.src)}" alt="" loading="lazy"><figcaption>${label}</figcaption></figure>`;
     }).join("");
+    reveal($("#btsSlots").children, 90);
   }
 
   function clients() {
     $("#clientWall").innerHTML = CLIENTS.map(c => `<li dir="ltr">${esc(c)}</li>`).join("");
+    reveal($("#clientWall").children, 35);
   }
 
   function contacts() {
@@ -110,6 +146,7 @@
     if (SITE.linkedin) l.push(["linkedin", "LinkedIn", "zakariachaki", SITE.linkedin]);
     $("#contactLinks").innerHTML = l.map(([k, n, t, h]) =>
       `<a class="clink" href="${esc(h)}"${/^(tel|mailto):/.test(h) ? "" : ' target="_blank" rel="noopener"'}>${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("");
+    reveal($("#contactLinks").children, 70);
   }
 
   function applyLang() {
@@ -250,4 +287,6 @@
 
   $("#year").textContent = new Date().getFullYear();
   applyLang();
+  // static blocks that glide in on scroll (section titles, intro lines, filters, buttons, footer)
+  reveal(document.querySelectorAll("main section:not(.hero) h2, main section:not(.hero) .lede, .section-line, #filters, .more-wrap, .qr-card, .foot-line"), 0);
 }

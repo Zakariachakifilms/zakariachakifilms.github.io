@@ -85,8 +85,8 @@ h2{font-size:clamp(34px,4.6vw,64px)}
 .hero-text{grid-area:1/1;align-self:end;position:relative;z-index:2;padding-bottom:clamp(40px,6vw,88px);padding-inline:max(calc((100vw - 1240px)/2),5vw,16px)}
 .hero-text>*{margin-inline:0}
 .kicker{color:var(--green);margin:20px 0 0;font-size:clamp(16px,1.7vw,22px);font-weight:500;letter-spacing:-.01em;text-shadow:0 1px 12px #000}
-.hero h1{font-size:clamp(40px,6.4vw,100px);max-width:12ch;text-shadow:0 2px 40px #000}
-:lang(ar) .hero h1{font-size:clamp(36px,5.6vw,80px)}
+.hero h1{font-size:clamp(36px,5.4vw,86px);max-width:15ch;text-shadow:0 2px 40px #000}
+:lang(ar) .hero h1{font-size:clamp(34px,5vw,72px);max-width:16ch}
 .welcome{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:18px 0 0;max-width:46ch;text-shadow:0 1px 12px #000}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .rec,.tc{position:absolute;z-index:2;font:500 12px/1 var(--f-en);color:#fff;direction:ltr}
@@ -140,7 +140,13 @@ blockquote{margin:0 auto;max-width:1000px}
 .skills{background:var(--bg2);border-block:1px solid var(--line)}
 .skill-list{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));border-top:1px solid var(--line)}
 .skill-list li{display:grid;gap:6px;padding:28px 0;border-bottom:1px solid var(--line);padding-inline-end:32px}
-.skill-list h3{font:700 clamp(22px,2.2vw,30px)/1.15 var(--f-display);letter-spacing:-.02em}
+.skill-list h3{display:flex;align-items:center;gap:14px;font:700 clamp(22px,2.2vw,30px)/1.15 var(--f-display);letter-spacing:-.02em}
+.sk-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#68ff0014;border:1px solid #68ff0040;transition:background .3s,transform .3s}
+.sk-ic svg{width:24px;height:24px;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sk-ic svg .f{fill:var(--green);stroke:none}
+.skill-list li:hover .sk-ic{background:var(--green);transform:rotate(-6deg)}
+.skill-list li:hover .sk-ic svg{stroke:var(--green-ink)}
+.skill-list li:hover .sk-ic svg .f{fill:var(--green-ink)}
 :lang(ar) .skill-list h3{font:600 clamp(20px,2vw,26px)/1.4 var(--f-ar)}
 .skill-list li:hover h3{color:var(--green)}
 .skill-list p{margin:0;color:var(--mute);font-size:15px}
@@ -227,13 +233,27 @@ blockquote{margin:0 auto;max-width:1000px}
   .chip{padding:0 14px;font-size:14px}
 }
 
-/* top 5 (home view of works) */
-.grid.top5{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* top 7 (home view of works): one wide card + six */
+.grid.top7{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.top7 .card:first-child{grid-column:span 2}
+.grid.top7 .card:first-child .thumb{aspect-ratio:8/5}
 @media(max-width:999px){
-  .grid.top5{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid.top5 .card:first-child{grid-column:1/-1}
-  .grid.top5 .card:first-child .thumb{aspect-ratio:4/3}
+  .grid.top7{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.top7 .card:first-child{grid-column:1/-1}
 }
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* quote: characters rise into place */
+.rise .wd{display:inline-block;white-space:nowrap}
+.rise .ch{display:inline-block;opacity:0;transform:translateY(.7em) rotate(4deg);filter:blur(4px);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .55s ease;transition-delay:calc(var(--i) * var(--step,28ms) + 150ms)}
+.in .rise .ch{opacity:1;transform:none;filter:none}
+.in .q-sub{opacity:1;transform:none}
+blockquote.rv{transform:none}
+.quote .q-sub{opacity:0;transform:translateY(14px);transition:opacity .8s ease calc(var(--n,20) * 28ms + 200ms),transform .8s ease calc(var(--n,20) * 28ms + 200ms)}
+@media(prefers-reduced-motion:reduce){.rv,.rise .ch,.quote .q-sub{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}}
 
 /* first-visit intro: a green dot sweeps in and writes the line, "ideas" flips to "creativity", then the curtain lifts */
 #intro{display:none}
