@@ -135,18 +135,18 @@
     const timers = [];
     const end = () => {
       timers.forEach(clearTimeout); box.classList.add("out"); root.classList.add("reveal");
-      setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 900);
+      setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 600);
     };
     // start only once the fonts are ready (max 1.5 s wait), so the slow page load doesn't eat the animation
     let started = false;
     const go = () => {
       if (started) return; started = true;
       requestAnimationFrame(() => box.classList.add("s1"));
-      timers.push(setTimeout(() => box.classList.add("s2"), 1900));
-      timers.push(setTimeout(end, 4300));
+      timers.push(setTimeout(() => box.classList.add("s2"), 850));
+      timers.push(setTimeout(end, 1900));
     };
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
-    setTimeout(go, 1500);
+    setTimeout(go, 800);
     box.addEventListener("click", end, { once: true });
   })();
 
