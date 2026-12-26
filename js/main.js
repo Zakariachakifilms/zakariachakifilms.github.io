@@ -161,7 +161,8 @@
     if (SITE.youtube) l.push(["youtube", "YouTube", "YouTube", SITE.youtube]);
     if (SITE.linkedin) l.push(["linkedin", "LinkedIn", "zakariachaki", SITE.linkedin]);
     $("#contactLinks").innerHTML = l.map(([k, n, t, h]) =>
-      `<a class="clink" href="${esc(h)}"${/^(tel|mailto):/.test(h) ? "" : ' target="_blank" rel="noopener"'}>${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("");
+      `<a class="clink" href="${esc(h)}"${/^(tel|mailto):/.test(h) ? "" : ' target="_blank" rel="noopener"'}>${icons[k]}<span><b>${esc(n)}</b><small dir="ltr">${esc(t)}</small></span></a>`).join("")
+      + `<a class="clink qr-link" href="links.html"><img src="media/qr/links-qr.png" alt="QR code" width="44" height="44" loading="lazy"><span><b>${lang === "ar" ? "كل روابطي" : "All my links"}</b><small>${lang === "ar" ? "امسح الرمز أو اضغط هون" : "Scan the code or tap"}</small></span></a>`;
     reveal($("#contactLinks").children, 70);
   }
 
