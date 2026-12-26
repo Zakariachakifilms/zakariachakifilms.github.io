@@ -123,29 +123,59 @@
     quotes(); filters(); grid(); skills(); bts(); clients(); contacts();
   }
 
-  /* first-visit intro: "Welcome to the world of ideas" — "ideas" flips up and out, "creativity•" flips in from below */
+  /* first-visit intro: the green dot sweeps across and writes "Welcome to the world of ideas" (right-to-left in Arabic),
+     "ideas" flips up into "creativity" while the dot glides to its end, then the intro lifts away like a curtain */
   (function intro() {
     const root = document.documentElement, box = $("#intro");
     if (!root.classList.contains("intro") || !box) return;
-    const t = lang === "ar" ? ["مرحبا في عالم", "الأفكار", "الإبداع"] : ["Welcome to the world of", "ideas", "creativity"];
-    const line = box.querySelector(".intro-line");
-    line.lang = lang; line.dir = lang === "ar" ? "rtl" : "ltr";
-    box.querySelector(".i1").textContent = t[0]; box.querySelector(".w1").textContent = t[1]; box.querySelector(".w2t").textContent = t[2];
+    const ar = lang === "ar";
+    const t = ar ? ["مرحبا في عالم", "الأفكار", "الإبداع"] : ["Welcome to the world of", "ideas", "creativity"];
+    const line = box.querySelector(".intro-line"), dot = box.querySelector(".intro-dot");
+    const w1 = box.querySelector(".w1"), w2 = box.querySelector(".w2");
+    line.lang = lang; line.dir = ar ? "rtl" : "ltr";
+    box.querySelector(".i1").textContent = t[0]; w1.textContent = t[1]; w2.textContent = t[2];
     try { localStorage.setItem("zcf-intro2", "1"); } catch (e) {}
-    const timers = [];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timers = [], wait = (ms, f) => timers.push(setTimeout(f, ms));
+    let done = false;
     const end = () => {
+      if (done) return; done = true;
       timers.forEach(clearTimeout); box.classList.add("out"); root.classList.add("reveal");
-      setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 600);
+      setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 650);
     };
-    // start only once the fonts are ready (max 1.5 s wait), so the slow page load doesn't eat the animation
+    // where the dot sits: just after the end of a word (left of it in Arabic), at mid x-height
+    const spot = w => {
+      const r = w.getBoundingClientRect(), gap = Math.max(8, r.height * 0.16);
+      return { x: ar ? r.left - gap : r.right + gap, y: r.top + r.height * (ar ? 0.56 : 0.62) };
+    };
     let started = false;
     const go = () => {
       if (started) return; started = true;
-      requestAnimationFrame(() => box.classList.add("s1"));
-      timers.push(setTimeout(() => box.classList.add("s2"), 850));
-      timers.push(setTimeout(end, 1900));
+      if (reduce) { line.style.clipPath = "none"; wait(900, () => box.classList.add("s2")); wait(1600, end); return; }
+      const L = line.getBoundingClientRect(), a = spot(w1), b = spot(w2);
+      const startX = ar ? L.right + 10 : L.left - 10, size = Math.max(9, L.height * 0.14);
+      dot.style.width = dot.style.height = size + "px"; dot.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
+      const ease = "cubic-bezier(.55,0,.25,1)", SWEEP = 650;
+      // 1) dot pops in at the start and sweeps across, revealing the text behind it
+      dot.animate([
+        { transform: `translate(${startX}px,${a.y}px) scale(0)`, opacity: 1 },
+        { transform: `translate(${startX}px,${a.y}px) scale(1)`, opacity: 1, offset: .12 },
+        { transform: `translate(${a.x}px,${a.y}px) scale(1)`, opacity: 1 }
+      ], { duration: SWEEP, easing: ease, fill: "forwards" });
+      const hidden = ar ? `inset(-40% 0 -40% 100%)` : `inset(-40% 100% -40% 0)`;
+      const shown = ar ? `inset(-40% 0 -40% ${Math.max(0, a.x - L.left)}px)` : `inset(-40% ${Math.max(0, L.right - a.x)}px -40% 0)`;
+      line.animate([{ clipPath: hidden }, { clipPath: hidden, offset: .12 }, { clipPath: shown }], { duration: SWEEP, easing: ease, fill: "forwards" });
+      // 2) flip "ideas" → "creativity" and glide the dot to the new end
+      wait(SWEEP + 300, () => {
+        line.getAnimations().forEach(x => x.cancel()); line.style.clipPath = "none";
+        box.classList.add("s2");
+        dot.animate([{ transform: `translate(${a.x}px,${a.y}px)` }, { transform: `translate(${b.x}px,${b.y}px)` }],
+          { duration: 420, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
+      });
+      // 3) lift the curtain
+      wait(SWEEP + 300 + 700, end);
     };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(go));
     setTimeout(go, 800);
     box.addEventListener("click", end, { once: true });
   })();
