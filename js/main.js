@@ -152,7 +152,10 @@
     const go = () => {
       if (started) return; started = true;
       if (reduce) { line.style.clipPath = "none"; wait(900, () => box.classList.add("s2")); wait(1600, end); return; }
-      const L = line.getBoundingClientRect(), a = spot(w1), b = spot(w2);
+      const L = line.getBoundingClientRect(), a = spot(w1);
+      // "creativity" is still flipped away (transformed), so place its dot from w1's box and w2's untransformed width
+      const r1 = w1.getBoundingClientRect(), g = Math.max(8, r1.height * 0.16);
+      const b = { x: ar ? r1.right - w2.offsetWidth - g : r1.left + w2.offsetWidth + g, y: a.y };
       const startX = ar ? L.right + 10 : L.left - 10, size = Math.max(9, L.height * 0.14);
       dot.style.width = dot.style.height = size + "px"; dot.style.margin = `${-size / 2}px 0 0 ${-size / 2}px`;
       const ease = "cubic-bezier(.55,0,.25,1)", SWEEP = 650;
