@@ -6,7 +6,7 @@
   const SKILLS = W.SKILLS || [], QUOTES = W.QUOTES || [], BTS = W.BTS || [], CLIENTS = W.CLIENTS || [], AR = W.AR || {};
   const PAGE = 12;
 
-  let lang = "en", filter = "all", shown = PAGE;
+  let lang = "en", filter = "all", shown = PAGE, top = true; // top: home view shows the 5 featured works
   try { lang = localStorage.getItem("zcf-lang2") || "en"; } catch (e) {}
 
   const EN = {};
@@ -46,7 +46,9 @@
     }).join("");
   }
 
+  const TOP = 5;
   function list() {
+    if (filter === "all" && top) return WORKS.filter(w => w.featured).slice(0, TOP);
     const l = WORKS.filter(w => filter === "all" || w.cat === filter);
     return filter === "all" ? [...l.filter(w => w.featured), ...l.filter(w => !w.featured)] : l;
   }
@@ -66,8 +68,17 @@
         <span class="meta"><b>${esc(title(w))}</b>${w.client ? `<i>${esc(w.client)}</i>` : ""}</span>
       </button>`;
     }).join("");
-    $("#more").hidden = items.length <= shown;
-    $("#count").textContent = lang === "ar" ? `${items.length} عمل` : `${items.length} films`;
+    const isTop = filter === "all" && top, more = $("#more");
+    $("#grid").classList.toggle("top5", isTop);
+    if (isTop) {
+      more.hidden = false;
+      more.textContent = lang === "ar" ? `شوف كل الأعمال (${WORKS.length})` : `View all ${WORKS.length} works`;
+      $("#count").textContent = lang === "ar" ? `أبرز ${items.length} أعمال` : `Top ${items.length}`;
+    } else {
+      more.hidden = items.length <= shown;
+      more.textContent = lang === "ar" ? (AR["work.more"] ?? EN["work.more"]) : EN["work.more"];
+      $("#count").textContent = lang === "ar" ? `${items.length} عمل` : `${items.length} films`;
+    }
   }
 
   function skills() {
@@ -112,6 +123,26 @@
     quotes(); filters(); grid(); skills(); bts(); clients(); contacts();
   }
 
+  /* first-visit intro: "Welcome to the world of ideas" → "and creativity•" */
+  (function intro() {
+    const root = document.documentElement, box = $("#intro");
+    if (!root.classList.contains("intro") || !box) return;
+    const t = lang === "ar" ? ["مرحبا في عالم الأفكار", "والإبداع"] : ["Welcome to the world of ideas", "and creativity"];
+    const line = box.querySelector(".intro-line");
+    line.lang = lang; line.dir = lang === "ar" ? "rtl" : "ltr";
+    box.querySelector(".i1").textContent = t[0]; box.querySelector(".i2").textContent = t[1];
+    try { localStorage.setItem("zcf-intro", "1"); } catch (e) {}
+    const timers = [];
+    const end = () => {
+      timers.forEach(clearTimeout); box.classList.add("out"); root.classList.add("reveal");
+      setTimeout(() => { root.classList.remove("intro"); box.remove(); }, 900);
+    };
+    requestAnimationFrame(() => box.classList.add("s1"));
+    timers.push(setTimeout(() => box.classList.add("s2"), 1500));
+    timers.push(setTimeout(end, 3600));
+    box.addEventListener("click", end, { once: true });
+  })();
+
   $("#lang").addEventListener("click", () => {
     lang = lang === "ar" ? "en" : "ar";
     try { localStorage.setItem("zcf-lang2", lang); } catch (e) {}
@@ -120,9 +151,9 @@
 
   $("#filters").addEventListener("click", e => {
     const b = e.target.closest("[data-f]"); if (!b) return;
-    filter = b.dataset.f; shown = PAGE; filters(); grid();
+    filter = b.dataset.f; shown = PAGE; top = false; filters(); grid();
   });
-  $("#more").addEventListener("click", () => { shown += PAGE; grid(); });
+  $("#more").addEventListener("click", () => { if (filter === "all" && top) { top = false; shown = PAGE; } else shown += PAGE; grid(); });
 
   $("#grid").addEventListener("pointerover", e => {
     if (!canHover || still) return;
